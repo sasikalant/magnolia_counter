@@ -306,10 +306,39 @@ $('countButton').addEventListener('click',async()=>{
           const outputs=await session.run({[name]:prep.tensor});
           detections=decodeOutput(outputs,prep,img);
         }
-       item.count=detections.length;total+=item.count;successes++;
-       item.countElement.textContent=`${item.count} plant${item.count===1?'':'s'}`;
-       if(detail)item.countElement.title=detail;
-        drawPreview(item,detections);$('total').textContent=String(total);
+      item.count = detections.length;
+      total += item.count;
+      successes++;
+
+      if (model === 'model2') {
+        item.countElement.textContent = '';
+      } else {
+        item.countElement.textContent = `${item.count} plant${item.count === 1 ? '' : 's'}`;
+        if (detail) item.countElement.title = detail;
+        $('total').textContent = String(total);
+      }
+
+      drawPreview(item, detections);
+    } catch (e) {
+      item.countElement.textContent = 'Error';
+      errors.push(`${item.file.name}: ${e.message}`);
+      console.error('Image inference failed:', item.file.name, e);
+      status(`${item.file.name}: ${e.message}`, true);
+    }
+  } // End of the loop over images
+
+  if (model === 'model2' && successes === files.length) {
+    $('total').textContent = String(total);
+  }
+}
+drawPreview(item, detections);
+       if (model === 'model2' && successes === files.length) {
+  $('total').textContent = String(total);
+}
+  $('total').textContent = String(total);
+}
+}
+drawPreview(item, detections);
      }catch(e){item.countElement.textContent='Error';errors.push(`${item.file.name}: ${e.message}`);console.error('Image inference failed:',item.file.name,e);status(`${item.file.name}: ${e.message}`,true)}
    }
    $('modelUsed').textContent=`${MODEL_LABELS[model]} · ${successes}/${files.length} images processed`;
