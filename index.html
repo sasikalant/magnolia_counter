@@ -46,7 +46,7 @@ h2{font-size:20px;margin:0 0 14px}.upload{display:flex;align-items:center;justif
   </div>
   <div class="actions"><button type="button" class="primary" id="countButton" disabled>Count Plants</button><button type="button" class="secondary" id="clearButton">Clear Images</button></div>
   <p class="status" id="status" role="status" aria-live="polite">Choose one or more images to begin.</p>
-  <div class="results" aria-live="polite"><span>Total Plants Detected</span><strong id="total">_____</strong><span id="modelUsed">Model 1 (H)</span></div>
+  <div class="results" aria-live="polite"><span>Total Plants Detected</span><strong id="total">_____</strong><span id="modelUsed">Model 1 </span></div>
   <p class="note">Runs in your browser using ONNX Runtime Web. Results depend on the selected trained model and its detection output format.</p>
 </section>
 </main>
@@ -74,7 +74,7 @@ function refreshButtons(){
  }
  $('modelUsed').textContent=MODEL_LABELS[selectedModel];
 }
-function resetResults(){ $('total').textContent='____'; $('modelUsed').textContent=MODEL_LABELS[selectedModel]; }
+function resetResults(){ $('total').textContent='_____'; $('modelUsed').textContent=MODEL_LABELS[selectedModel]; }
 for(const name of Object.keys(buttons))buttons[name].addEventListener('click',()=>{
  if(running)return;
  selectedModel=name;refreshButtons();resetResults();redrawAll();status(`${MODEL_LABELS[name]} selected. Click Count Plants to run it.`);
