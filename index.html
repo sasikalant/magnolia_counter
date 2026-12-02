@@ -231,7 +231,7 @@ function decodeOutput(outputs,prep,img){
  return suppress(detections);
 }
 // Model 2: original single-class raw YOLO pipeline, fixed 640 input.
-const S_SIZE=640, S_CONF=0.20, S_IOU=0.45, S_CENTER=250;
+const S_SIZE=640, S_CONF=0.20, S_IOU=0.45, S_CENTER=275;
 function suppressS(boxes){
  const kept=[];
  for(const b of boxes.sort((a,b)=>b.score-a.score))
