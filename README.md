@@ -1,3 +1,6 @@
 # magnolia_counter
 AI based Magnolia plant counting system 
-onxx model from https://github.com/harshitha-8/magnolia_Quantification and 
+
+Adopted onxx model from 
+https://github.com/harshitha-8/magnolia_Quantification and 
+https://github.com/samvadajainm/magnolia-counter
